@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <base href="$FLUTTER_BASE_HREF">
+  <meta charset="UTF-8">
+  <meta content="IE=Edge" http-equiv="X-UA-Compatible">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="description" content="Ligue 4 (Connect Four) no navegador: jogue com um amigo no mesmo aparelho ou contra o computador. Alinhe quatro peças para vencer.">
+  <meta name="theme-color" content="#F4EFE6" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#14151A" media="(prefers-color-scheme: dark)">
+  <title>Ligue 4 | Connect Four</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" type="image/png" href="favicon.png">
+  <link rel="apple-touch-icon" href="icons/Icon-192.png">
+  <style>
+    html, body { margin: 0; height: 100%; }
+    body { background: #F4EFE6; color: #1B1B1F; font-family: system-ui, sans-serif; }
+    #shell { position: fixed; inset: 0; display: flex; flex-direction: column;
+             align-items: center; justify-content: center; text-align: center; padding: 24px; }
+    #shell h1 { margin: 0 0 8px; font-size: 40px; line-height: 1.05; }
+    #shell p { margin: 0; font-size: 16px; color: #55555C; }
+    @media (prefers-color-scheme: dark) {
+      body { background: #14151A; color: #F1ECE2; }
+      #shell p { color: #B8B3A8; }
+    }
+  </style>
+</head>
+<body>
+  <div id="shell">
+    <h1>Ligue 4</h1>
+    <p>Carregando o tabuleiro…</p>
+    <noscript><p>Este jogo precisa de JavaScript ativado para funcionar.</p></noscript>
+  </div>
+  <script>
+    window.addEventListener('flutter-first-frame', function () {
+      var s = document.getElementById('shell');
+      if (s) s.remove();
+    });
+  </script>
+  <script src="flutter_bootstrap.js" async></script>
+</body>
+</html>
